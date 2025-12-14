@@ -1,0 +1,174 @@
+/* Variables de colores y fuentes */
+:root {
+  --primary-color: #4CAF50;
+  --secondary-color: #f4f4f4;
+  --text-color: #333;
+  --card-bg: #fff;
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text-color);
+  display: grid;
+  grid-template-areas:
+    "sidebar header"
+    "sidebar main"
+    "sidebar footer";
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 60px 1fr 40px;
+  height: 100vh;
+}
+
+/* Grid areas */
+.sidebar {
+  grid-area: sidebar;
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 20px;
+}
+
+.sidebar ul li a {
+  color: #fff;
+  text-decoration: none;
+  display: block;
+  padding: 10px 0;
+  transition: background-color 0.3s;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a:focus {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+/* Sidebar colapsable (opcional, preparación) */
+.sidebar.collapsed {
+  width: 60px;
+  padding: 20px 5px;
+}
+
+.sidebar.collapsed h2 {
+  display: none; /* Oculta el título cuando se colapsa */
+}
+
+.sidebar.collapsed ul li a {
+  font-size: 0; /* Solo se verían iconos si los agregas */
+}
+
+.header {
+  grid-area: header;
+  background-color: var(--secondary-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.main {
+  grid-area: main;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer {
+  grid-area: footer;
+  background-color: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap; /* Permite que se acomoden en varias filas si no caben */
+}
+
+.card {
+  flex: 1 1 150px; /* Se adaptan al espacio disponible */
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.card:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+  transform: translateY(-5px);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th, table td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+table tr:hover {
+  background-color: #f0f0f0;
+}
+
+.header .user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espacio entre texto y avatar */
+}
+
+.header .user-info img {
+  width: 40px;   /* Ajusta el tamaño que quieras */
+  height: 40px;  /* Mantiene proporción cuadrada */
+  border-radius: 50%; /* Hace la imagen redonda */
+  object-fit: cover;  /* Ajusta la imagen dentro del contenedor */
+}
+
+/* --- Responsividad para tablets --- */
+@media (max-width: 992px) {
+  body {
+    grid-template-columns: 200px 1fr; /* Sidebar más estrecho */
+    grid-template-rows: 60px 1fr 40px;
+  }
+
+  .cards {
+    flex-direction: column; /* Tarjetas en columna */
+  }
+}
+
+/* --- Responsividad para móviles --- */
+@media (max-width: 768px) {
+  body {
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    grid-template-columns: 1fr; /* Sidebar desaparece */
+    grid-template-rows: 60px 1fr 40px;
+  }
+
+  .sidebar {
+    display: none; /* Oculta el sidebar */
+  }
+
+  .cards {
+    flex-direction: column; /* Tarjetas apiladas */
+  }
+
+  .header {
+    justify-content: space-between;
+  }
+}
